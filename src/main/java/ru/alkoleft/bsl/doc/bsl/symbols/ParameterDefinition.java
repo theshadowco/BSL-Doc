@@ -1,6 +1,7 @@
 package ru.alkoleft.bsl.doc.bsl.symbols;
 
-import com.github._1c_syntax.bsl.languageserver.context.symbol.description.TypeDescription;
+import com.github._1c_syntax.bsl.parser.description.ParameterDescription;
+import com.github._1c_syntax.bsl.parser.description.TypeDescription;
 import lombok.Builder;
 import lombok.Value;
 
@@ -18,21 +19,22 @@ public class ParameterDefinition {
   boolean byValue;
 
   public String getDescription() {
-    if (description.isEmpty()) {
-      return "";
-    }
-    return description.get().getTypes()
-        .stream()
-        .findFirst()
-        .map(TypeDescription::getDescription).orElse("");
+    return description.map(parameterDescription -> parameterDescription.types()
+      .stream()
+      .findFirst()
+      .map(TypeDescription::description).orElse("")).orElse("");
   }
 
   public List<TypeDescription> getTypes() {
     if (description.isEmpty()) {
       return Collections.emptyList();
     } else {
-      return description.get().getTypes();
+      return description.get().types();
     }
+  }
+
+  public boolean isRequired() {
+    return defaultValue.type == ParameterType.EMPTY;
   }
 
   public enum ParameterType {
@@ -52,5 +54,4 @@ public class ParameterDefinition {
     ParameterType type;
     String value;
   }
-
 }

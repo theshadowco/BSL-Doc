@@ -1,0 +1,11 @@
+# {{present}}
+{{~#if description}}
+{{description}}
+{{~/if}}
+
+{{explanation}}
+
+## Содержимое
+{{#each childrenPages as | item|}}
+* [{{item.title}}]({{page-link item}})
+{{~/each}}

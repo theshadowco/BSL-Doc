@@ -1,0 +1,20 @@
+{{~> inlineType field=this level=1}}
+{{~#*inline "inlineType"}}
+    {{~#if this.hyperlink~}}`см. {{this.hyperlink.link}}`{{~else}}`{{name}}`{{~/if}}{{#if description}} - {{description}}{{~/if}}
+    {{~#if this.fields~}}
+        {{~#each this.fields}}
+{{indent level}}* {{> inlineField field=this level=(add ../level 1)}}
+        {{~/each}}
+    {{/if}}
+{{~/inline}}
+{{~#*inline "inlineField"~}}
+`{{name}}`
+    {{~#if types~}}
+        {{~#each types}}
+            {{~#if @first}} - {{> inlineType type=this level=(add ../level 1)}}
+            {{~else}}
+{{indent level}} - {{> inlineType type=this level=(add ../level 1)}}
+            {{~/if}}
+        {{~/each}}
+    {{~/if}}
+{{~/inline}}

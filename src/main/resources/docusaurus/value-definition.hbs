@@ -1,17 +1,26 @@
-{{~#if link~}}
-{{links link}}
-{{~/if}}
-{{~#if parameters}}<details><summary>{{description}} ({{name}})
-{{~else}}`{{name}}` - {{links description}}
-{{~/if}}
-{{~#if parameters}}</summary>
-{{/if}}
+{{~> inlineType field=this level=1}}
+{{~#*inline "inlineType"}}
+    {{~#if this.fields}}
+<details><summary>
 
-{{~#each parameters}}
-{{#shift}}* `{{name}}` - {{#each types~}}{{#block "docusaurus/value-definition"}}{{/block}}{{~/each}}{{/shift}}
-{{~/each}}
-
-{{~#if parameters}}
-
+    {{/if~}}
+    {{~#if this.hyperlink~}}`см. {{this.hyperlink.link}}`{{~else}}`{{name}}`{{~/if}}{{#if description}} - {{description}}{{~/if}}
+    {{~#if this.fields}}
+</summary>
+        {{~#each this.fields}}
+            {{indent level}}* {{> inlineField field=this level=(add ../level 1)}}
+        {{~/each}}
 </details>
-{{/if}}
+    {{/if}}
+{{~/inline}}
+{{~#*inline "inlineField"~}}
+    `{{name}}`
+    {{~#if types~}}
+        {{~#each types}}
+            {{~#if @first}} - {{> inlineType type=this level=(add ../level 1)}}
+            {{~else}}
+                {{indent level}} - {{> inlineType type=this level=(add ../level 1)}}
+            {{~/if}}
+        {{~/each}}
+    {{~/if}}
+{{~/inline}}
