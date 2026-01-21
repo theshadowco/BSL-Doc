@@ -57,10 +57,10 @@ public class BslFilter {
     var region = m.getRegion();
 
     while (region != null) {
-      if (filter.getRegions().contains(region.getName())) {
+      if (filter.getRegions().contains(region.name())) {
         return true;
       }
-      region = region.getParent();
+      region = region.parent();
     }
     return false;
   }

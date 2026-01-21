@@ -93,8 +93,8 @@ public class MethodSymbol {
         builder.append("Знач ");
       }
       builder.append(parameter.getName());
-      if (parameter.getDefaultValue().getType() != ParameterDefinition.ParameterType.EMPTY) {
-        builder.append(" = ").append(parameter.getDefaultValue().getValue());
+      if (parameter.getDefaultValue().type() != ParameterDefinition.ParameterType.EMPTY) {
+        builder.append(" = ").append(parameter.getDefaultValue().value());
       }
     }
     builder.append(")");

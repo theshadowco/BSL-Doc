@@ -3,7 +3,6 @@ package ru.alkoleft.bsl.doc.render.handlebars;
 import com.github.jknack.handlebars.Context;
 import com.github.jknack.handlebars.Handlebars;
 import com.github.jknack.handlebars.Helper;
-import com.github.jknack.handlebars.Options;
 import com.github.jknack.handlebars.Template;
 import com.github.jknack.handlebars.cache.ConcurrentMapTemplateCache;
 import com.github.jknack.handlebars.helper.ConditionalHelpers;
@@ -60,13 +59,10 @@ public class RenderContext {
     handlebars.registerHelper("page-link", new PageLink());
 
     // Хелпер 'add' для сложения чисел (уровней вложенности)
-    handlebars.registerHelper("add", new Helper<Number>() {
-      @Override
-      public Object apply(Number context, Options options) {
-        // context — это первое число, options.param(0) — второе
-        int addition = options.param(0, 1); // 1 — значение по умолчанию
-        return context.intValue() + addition;
-      }
+    handlebars.registerHelper("add", (Helper<Number>) (context, options) -> {
+      // context — это первое число, options.param(0) — второе
+      int addition = options.param(0, 1); // 1 — значение по умолчанию
+      return context.intValue() + addition;
     });
 
     // Хелпер 'indent' для генерации пробелов

@@ -26,11 +26,7 @@ public class ParameterDefinition {
   }
 
   public List<TypeDescription> getTypes() {
-    if (description.isEmpty()) {
-      return Collections.emptyList();
-    } else {
-      return description.get().types();
-    }
+    return description.map(ParameterDescription::types).orElse(Collections.emptyList());
   }
 
   public boolean isRequired() {
@@ -47,11 +43,7 @@ public class ParameterDefinition {
     EMPTY
   }
 
-  @Value
-  public static class DefaultValue {
-    public static final DefaultValue EMPTY = new DefaultValue(ParameterType.EMPTY, "");
-
-    ParameterType type;
-    String value;
+  public record DefaultValue(ParameterType type, String value) {
+      public static final DefaultValue EMPTY = new DefaultValue(ParameterType.EMPTY, "");
   }
 }

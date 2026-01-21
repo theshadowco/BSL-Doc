@@ -22,8 +22,8 @@ import java.util.stream.Collectors;
 @Slf4j
 public class MethodSymbolComputer extends BSLParserBaseVisitor<ParseTree> {
   private final List<MethodSymbol> methods = new ArrayList<>();
-  List<RegionData> regionData = new ArrayList<>();
-  Stack<RegionData> regions = new Stack<>();
+  private final List<RegionData> regionData = new ArrayList<>();
+  private final Stack<RegionData> regions = new Stack<>();
   private BSLTokenizer tokenizer;
 
   private static List<ParameterDefinition> createParameters(BSLParser.ParamListContext paramList,
@@ -33,15 +33,15 @@ public class MethodSymbolComputer extends BSLParserBaseVisitor<ParseTree> {
     }
 
     return paramList.param().stream()
-        .map((BSLParser.ParamContext param) -> {
-          String parameterName = getParameterName(param.IDENTIFIER());
-          return ParameterDefinition.builder()
-              .name(parameterName)
-              .byValue(param.VAL_KEYWORD() != null)
-              .defaultValue(getDefaultValue(param))
-              .description(getParameterDescription(parameterName, description))
-              .build();
-        }).collect(Collectors.toList());
+      .map((BSLParser.ParamContext param) -> {
+        String parameterName = getParameterName(param.IDENTIFIER());
+        return ParameterDefinition.builder()
+          .name(parameterName)
+          .byValue(param.VAL_KEYWORD() != null)
+          .defaultValue(getDefaultValue(param))
+          .description(getParameterDescription(parameterName, description))
+          .build();
+      }).collect(Collectors.toList());
   }
 
   private static ParameterDefinition.DefaultValue getDefaultValue(BSLParser.ParamContext param) {
@@ -69,9 +69,9 @@ public class MethodSymbolComputer extends BSLParserBaseVisitor<ParseTree> {
       defaultValue = new ParameterDefinition.DefaultValue(ParameterDefinition.ParameterType.NULL, value.intern());
     } else if (constValue.string() != null) {
       var value = constValue.string().STRING().stream()
-          .map(TerminalNode::getSymbol)
-          .map(Token::getText)
-          .collect(Collectors.joining("\n"));
+        .map(TerminalNode::getSymbol)
+        .map(Token::getText)
+        .collect(Collectors.joining("\n"));
       defaultValue = new ParameterDefinition.DefaultValue(ParameterDefinition.ParameterType.STRING, value.intern());
     } else if (constValue.numeric() != null) {
       var value = constValue.numeric().getText();
@@ -91,20 +91,20 @@ public class MethodSymbolComputer extends BSLParserBaseVisitor<ParseTree> {
 
   private static String getParameterName(TerminalNode identifier) {
     return Optional.ofNullable(identifier)
-        .map(ParseTree::getText)
-        .map(String::intern)
-        .orElse("<UNKNOWN_IDENTIFIER>");
+      .map(ParseTree::getText)
+      .map(String::intern)
+      .orElse("<UNKNOWN_IDENTIFIER>");
   }
 
   private static Optional<ParameterDescription> getParameterDescription(String parameterName,
                                                                         Optional<MethodDescription> description) {
 
     return description.map(MethodDescription::getParameters)
-        .stream()
-        .flatMap(Collection::stream)
-        .filter(parameterDescription -> parameterDescription.name().equalsIgnoreCase(parameterName))
-        .findFirst()
-        .map(p -> new ParameterDescription(p.name(), p.element(), p.types()));
+      .stream()
+      .flatMap(Collection::stream)
+      .filter(parameterDescription -> parameterDescription.name().equalsIgnoreCase(parameterName))
+      .findFirst()
+      .map(p -> new ParameterDescription(p.name(), p.element(), p.types()));
 
   }
 
@@ -146,7 +146,7 @@ public class MethodSymbolComputer extends BSLParserBaseVisitor<ParseTree> {
   public ParseTree visitRegionEnd(BSLParser.RegionEndContext ctx) {
     if (!regions.isEmpty()) {
       var regionData = regions.pop();
-      log.debug("End region: " + regionData.region.getName());
+      log.debug("End region: " + regionData.region.name());
       regionData.end = ctx;
       regionData.range = SimpleRange.create(regionData.start.start, regionData.end.stop);
     }
@@ -175,18 +175,18 @@ public class MethodSymbolComputer extends BSLParserBaseVisitor<ParseTree> {
   private void handleMethod(TerminalNode startNode, Token subName, BSLParser.ParamListContext paramList, boolean function, boolean export) {
     var description = createDescription(startNode.getSymbol());
     var deprecated = description
-        .map(MethodDescription::isDeprecated)
-        .orElse(false);
+      .map(MethodDescription::isDeprecated)
+      .orElse(false);
 
     var method = MethodSymbol.builder()
-        .name(subName.getText().intern())
-        .function(function)
-        .export(export)
-        .fullDescription(description)
-        .deprecated(deprecated)
-        .parameters(createParameters(paramList, description))
-        .range(SimpleRange.create(startNode.getSymbol(), startNode.getSymbol()))
-        .build();
+      .name(subName.getText().intern())
+      .function(function)
+      .export(export)
+      .fullDescription(description)
+      .deprecated(deprecated)
+      .parameters(createParameters(paramList, description))
+      .range(SimpleRange.create(startNode.getSymbol(), startNode.getSymbol()))
+      .build();
     methods.add(method);
   }
 
