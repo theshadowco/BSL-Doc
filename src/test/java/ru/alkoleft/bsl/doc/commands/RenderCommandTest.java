@@ -11,22 +11,23 @@ import ru.alkoleft.bsl.doc.options.OutputHierarchy;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Objects;
 
 class RenderCommandTest {
 
   @Test
   void run() {
     RenderCommand.builder()
-        .sources(getResource("configuration"))
-        .destination(Path.of("/tmp/bsl-doc-fixture"))
-        .format(OutputFormat.ConfluenceMarkdown)
-        .onlySubsystems(List.of("ППИ"))
-        .regions(List.of(RegionSymbol.PUBLIC_REGION_RU))
-        .manualDocumentation(getResource("docs"))
-        .manualMergeStrategy(ManualMergeStrategy.MERGE)
-        .hierarchy(OutputHierarchy.SUBSYSTEM)
-        .build()
-        .run();
+      .sources(getResource("configuration"))
+      .destination(Path.of("/tmp/bsl-doc-fixture"))
+      .format(OutputFormat.ConfluenceMarkdown)
+      .onlySubsystems(List.of("ППИ"))
+      .regions(List.of(RegionSymbol.PUBLIC_REGION_RU))
+      .manualDocumentation(getResource("docs"))
+      .manualMergeStrategy(ManualMergeStrategy.MERGE)
+      .hierarchy(OutputHierarchy.SUBSYSTEM)
+      .build()
+      .run();
   }
 
   @SneakyThrows
@@ -52,6 +53,6 @@ class RenderCommandTest {
 
   @SneakyThrows
   private Path getResource(String name) {
-    return Path.of(getClass().getClassLoader().getResource(name).toURI());
+    return Path.of(Objects.requireNonNull(getClass().getClassLoader().getResource(name)).toURI());
   }
 }

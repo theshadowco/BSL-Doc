@@ -11,6 +11,7 @@ import lombok.experimental.NonFinal;
 import lombok.extern.slf4j.Slf4j;
 import ru.alkoleft.bsl.doc.bsl.BslContext;
 import ru.alkoleft.bsl.doc.bsl.helpers.Strings;
+import ru.alkoleft.bsl.doc.render.UsedInHandlebars;
 
 import java.util.List;
 import java.util.Optional;
@@ -35,6 +36,7 @@ public class MethodSymbol {
     return fullDescription.map(MethodDescription::getPurposeDescription).orElse("");
   }
 
+  @UsedInHandlebars("module.hbs")
   public String getExamples() {
     return fullDescription.map(MethodDescription::getExamples).orElse("");
   }
@@ -56,8 +58,8 @@ public class MethodSymbol {
   private TypeDescription createTypeDescription(TypeDescription baseDescription) {
     TypeDescription result = null;
     HyperlinkTypeDescription hyperlinkTypeDescription = null;
-    if (baseDescription instanceof HyperlinkTypeDescription) {
-      hyperlinkTypeDescription = (HyperlinkTypeDescription) baseDescription;
+    if (baseDescription instanceof HyperlinkTypeDescription typeDescription) {
+      hyperlinkTypeDescription = typeDescription;
     }
     if (hyperlinkTypeDescription != null && !Strings.isNullOrEmpty(hyperlinkTypeDescription.hyperlink().link())) {
       var methodInfo = BslContext.getCurrent().getMethodInfo(hyperlinkTypeDescription.hyperlink().link());
@@ -65,7 +67,7 @@ public class MethodSymbol {
       if (methodInfo != null && methodInfo.getMethod() != null) {
         result = methodInfo.getMethod().getReturnedValue();
       } else {
-        log.warn("Bad link: " + hyperlinkTypeDescription.hyperlink().link());
+        log.warn("Bad link: {}", hyperlinkTypeDescription.hyperlink().link());
       }
     }
     if (result == null) {
@@ -74,6 +76,7 @@ public class MethodSymbol {
     return result;
   }
 
+  @UsedInHandlebars("module.hbs")
   public String callExample() {
     var builder = new StringBuilder();
     if (function) {

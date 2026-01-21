@@ -9,8 +9,7 @@ public class MDObjectItem extends Item {
 
   @Override
   public String getPresent() {
-    var mdo = getMDObject();
-    return String.format("%s.%s", mdo.getMdoType().name(), mdo.getName());
+    return getMDObject().getMdoRef();
   }
 
   @Override

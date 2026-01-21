@@ -2,6 +2,7 @@ package ru.alkoleft.bsl.doc;
 
 import lombok.Builder;
 import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.file.PathUtils;
 import ru.alkoleft.bsl.doc.bsl.BslContext;
 import ru.alkoleft.bsl.doc.bsl.Filter;
@@ -22,6 +23,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Objects;
 
+@Slf4j
 public class AutodocManager {
 
   private final OutputOptions outputOptions;
@@ -72,9 +74,12 @@ public class AutodocManager {
   @SneakyThrows
   public void clearOutput() {
     if (Files.exists(destination)) {
-      Files.walk(destination)
-          .filter(it -> it != destination)
+      try (var stream = Files.walk(destination)) {
+        stream.filter(it -> !it.equals(destination))
           .forEach(this::deletePath);
+      } catch (IOException e) {
+        log.error("Error cleaning", e);
+      }
     }
   }
 
@@ -82,7 +87,7 @@ public class AutodocManager {
     try {
       PathUtils.delete(path);
     } catch (IOException e) {
-      e.printStackTrace();
+      log.error("Error delete", e);
     }
   }
 }

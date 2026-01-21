@@ -101,35 +101,35 @@ public class RenderCommand implements Runnable {
     var commandOptions = options();
 
     var filterBuilder = Filter.builder()
-        .isExport(true);
+      .isExport(true);
     commandOptions.getRegions().forEach(filterBuilder::region);
     commandOptions.getSubsystems().forEach(filterBuilder::rootSubsystem);
 
     var optionsBuilder = OutputOptions.builder()
-        .outputFormat(commandOptions.getFormat())
-        .hierarchy(commandOptions.getHierarchy())
-        .childLayout(commandOptions.getChildLayout());
+      .outputFormat(commandOptions.getFormat())
+      .hierarchy(commandOptions.getHierarchy())
+      .childLayout(commandOptions.getChildLayout());
 
     var filter = filterBuilder.build();
     var options = optionsBuilder.build();
 
-    log.debug("Filter: " + filter.toString());
-    log.debug("Options: " + options.toString());
-    log.debug("Sources: " + sources);
-    log.debug("Manual: " + commandOptions.getManualDocs());
-    log.debug("Output: " + destination);
-    log.debug("Merge manual: " + commandOptions.getMergeStrategy());
+    log.debug("Filter: {}", filter.toString());
+    log.debug("Options: {}", options.toString());
+    log.debug("Sources: {}", sources);
+    log.debug("Manual: {}", commandOptions.getManualDocs());
+    log.debug("Output: {}", destination);
+    log.debug("Merge manual: {}", commandOptions.getMergeStrategy());
 
     var manager = AutodocManager.builder()
-        .filter(filter)
-        .outputOptions(options)
-        .manualDocumentation(commandOptions.getManualDocs())
-        .manualMergeStrategy(commandOptions.getMergeStrategy())
-        .destination(destination)
-        .sources(sources)
-        .header(commandOptions.getHeaderContent())
-        .footer(commandOptions.getFooterContent())
-        .build();
+      .filter(filter)
+      .outputOptions(options)
+      .manualDocumentation(commandOptions.getManualDocs())
+      .manualMergeStrategy(commandOptions.getMergeStrategy())
+      .destination(destination)
+      .sources(sources)
+      .header(commandOptions.getHeaderContent())
+      .footer(commandOptions.getFooterContent())
+      .build();
 
     manager.loadData();
     manager.clearOutput();

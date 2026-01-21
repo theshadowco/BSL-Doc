@@ -27,9 +27,8 @@ gitVersioning.apply {
     }
 }
 
-val JUINT_VERSION = "5.8.2"
-
-val JACKSON_VERSION = "2.15.2"
+val junitVersion = "5.8.2"
+val jacksonVersion = "2.19.0"
 
 repositories {
     mavenLocal()
@@ -56,9 +55,9 @@ dependencies {
     implementation("org.slf4j", "slf4j-api", "2.1.0-alpha1")
 
     // config load
-    implementation("com.fasterxml.jackson.core:jackson-core:$JACKSON_VERSION")
-    implementation("com.fasterxml.jackson.core:jackson-databind:$JACKSON_VERSION")
-    implementation("com.fasterxml.jackson.core:jackson-annotations:$JACKSON_VERSION")
+    implementation("com.fasterxml.jackson.core:jackson-core:$jacksonVersion")
+    implementation("com.fasterxml.jackson.core:jackson-databind:$jacksonVersion")
+    implementation("com.fasterxml.jackson.core:jackson-annotations:$jacksonVersion")
 
     // template engine
     implementation("com.github.jknack:handlebars:4.3.1")
@@ -67,9 +66,9 @@ dependencies {
 
     // tests
     testImplementation("org.slf4j", "slf4j-reload4j", "2.1.0-alpha1")
-    testImplementation("org.junit.jupiter:junit-jupiter:$JUINT_VERSION")
-    testImplementation("org.junit.jupiter:junit-jupiter-api:$JUINT_VERSION")
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:$JUINT_VERSION")
+    testImplementation("org.junit.jupiter:junit-jupiter:$junitVersion")
+    testImplementation("org.junit.jupiter:junit-jupiter-api:$junitVersion")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:$junitVersion")
 }
 
 tasks.test {

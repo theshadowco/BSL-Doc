@@ -11,19 +11,20 @@ import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.TerminalNode;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Deque;
 import java.util.List;
 import java.util.Optional;
-import java.util.Stack;
 import java.util.stream.Collectors;
 
 @Slf4j
 public class MethodSymbolComputer extends BSLParserBaseVisitor<ParseTree> {
   private final List<MethodSymbol> methods = new ArrayList<>();
   private final List<RegionData> regionData = new ArrayList<>();
-  private final Stack<RegionData> regions = new Stack<>();
+  private final Deque<RegionData> regions = new ArrayDeque<>();
   private BSLTokenizer tokenizer;
 
   private static List<ParameterDefinition> createParameters(BSLParser.ParamListContext paramList,
@@ -128,7 +129,7 @@ public class MethodSymbolComputer extends BSLParserBaseVisitor<ParseTree> {
   public ParseTree visitRegionStart(BSLParser.RegionStartContext ctx) {
     var name = ctx.regionName().getText();
 
-    log.debug("Start region: " + name);
+    log.debug("Start region: {}", name);
 
     var data = new RegionData();
     data.start = ctx;
@@ -146,7 +147,7 @@ public class MethodSymbolComputer extends BSLParserBaseVisitor<ParseTree> {
   public ParseTree visitRegionEnd(BSLParser.RegionEndContext ctx) {
     if (!regions.isEmpty()) {
       var regionData = regions.pop();
-      log.debug("End region: " + regionData.region.name());
+      log.debug("End region: {}", regionData.region.name());
       regionData.end = ctx;
       regionData.range = SimpleRange.create(regionData.start.start, regionData.end.stop);
     }
@@ -156,7 +157,7 @@ public class MethodSymbolComputer extends BSLParserBaseVisitor<ParseTree> {
   @Override
   public ParseTree visitFunction(BSLParser.FunctionContext ctx) {
     var declaration = ctx.funcDeclaration();
-    log.debug("Function: " + declaration.subName().getText());
+    log.debug("Function: {}", declaration.subName().getText());
     var startNode = declaration.FUNCTION_KEYWORD();
     handleMethod(startNode, declaration.subName().getStart(), declaration.paramList(), true, declaration.EXPORT_KEYWORD() != null);
     return super.visitFunction(ctx);
@@ -165,7 +166,7 @@ public class MethodSymbolComputer extends BSLParserBaseVisitor<ParseTree> {
   @Override
   public ParseTree visitProcedure(BSLParser.ProcedureContext ctx) {
     var declaration = ctx.procDeclaration();
-    log.debug("Procedure: " + declaration.subName().getText());
+    log.debug("Procedure: {}", declaration.subName().getText());
 
     TerminalNode startNode = declaration.PROCEDURE_KEYWORD();
     handleMethod(startNode, declaration.subName().getStart(), declaration.paramList(), false, declaration.EXPORT_KEYWORD() != null);

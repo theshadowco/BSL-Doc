@@ -9,6 +9,7 @@ import lombok.Setter;
 import ru.alkoleft.bsl.doc.bsl.BslContext;
 import ru.alkoleft.bsl.doc.model.ContentModel;
 import ru.alkoleft.bsl.doc.model.Page;
+import ru.alkoleft.bsl.doc.render.UsedInHandlebars;
 
 import java.nio.file.Path;
 import java.util.Collections;
@@ -42,6 +43,7 @@ public class SubsystemContext extends BaseContext {
     this.explanation = explanation;
   }
 
+  @UsedInHandlebars("subsystems.hbs")
   public List<Constant> getConstants() {
     return BslContext.getCurrent().getSubsystemObjects(subsystem)
         .filter(Constant.class::isInstance)
@@ -49,6 +51,7 @@ public class SubsystemContext extends BaseContext {
         .collect(Collectors.toList());
   }
 
+  @UsedInHandlebars("subsystems.hbs")
   public List<Page> getChildrenPages() {
     if (contentModel != null) {
       return contentModel.getChildrenPages(getOutputPath());

@@ -44,6 +44,6 @@ public class ParameterDefinition {
   }
 
   public record DefaultValue(ParameterType type, String value) {
-      public static final DefaultValue EMPTY = new DefaultValue(ParameterType.EMPTY, "");
+    public static final DefaultValue EMPTY = new DefaultValue(ParameterType.EMPTY, "");
   }
 }

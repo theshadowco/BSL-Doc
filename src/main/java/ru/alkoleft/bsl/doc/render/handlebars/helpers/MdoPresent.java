@@ -9,10 +9,10 @@ import ru.alkoleft.bsl.doc.render.contexts.SubsystemContext;
 public class MdoPresent implements Helper<Object> {
   @Override
   public Object apply(Object context, Options options) {
-    if (context instanceof MD) {
-      return MDOHelper.getPresent((MD) context);
-    } else if (context instanceof SubsystemContext) {
-      return MDOHelper.getPresent(((SubsystemContext) context).getSubsystem());
+    if (context instanceof MD md) {
+      return MDOHelper.getPresent(md);
+    } else if (context instanceof SubsystemContext subsystemContext) {
+      return MDOHelper.getPresent(subsystemContext.getSubsystem());
     } else {
       return context.toString();
     }

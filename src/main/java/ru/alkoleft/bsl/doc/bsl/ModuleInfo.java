@@ -22,7 +22,7 @@ public class ModuleInfo {
   }
 
   public boolean isNotEmpty() {
-    return methods != null && !methods.isEmpty();
+    return !isEmpty();
   }
 
   public boolean isEmpty() {
